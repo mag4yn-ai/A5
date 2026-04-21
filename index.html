@@ -1,0 +1,3020 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<title>Буклет · 2 варианта · превью</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				/* Brand palette — 1:1 из src/styles/global.css */
+				--color-charcoal: #242424;
+				--color-midnight: #111111;
+				--color-mid-gray: #6b6b6b;
+				--color-text-mid: #595959;
+				--color-placeholder: #8a8a8a;
+				--color-faint: #f4f4f4;
+				--color-accent: #1f6feb;
+				--color-accent-soft: #e8f0fe;
+				--color-emergency: #d0342c;
+				--color-on-dark-bright: #ffffff;
+				--color-on-dark-high: rgba(233, 234, 236, 0.92);
+				--color-on-dark-mid: rgba(233, 234, 236, 0.72);
+				--color-on-dark-low: rgba(233, 234, 236, 0.55);
+
+				/* Геометрия A5 148×210 мм. Отображаем в px с коэффициентом,
+		   визуально близко к print-масштабу при стандартном DPR. */
+				--panel-w: 444px; /* 148 мм × 3 ≈ print-feel без ухода за экран */
+				--panel-h: 630px; /* 210 мм × 3 */
+				--panel-pad: 20px;
+
+				--font-sans:
+					'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+					sans-serif;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: var(--font-sans);
+				background: #e8e9ec;
+				color: var(--color-charcoal);
+				padding: 32px 20px 80px;
+				-webkit-font-smoothing: antialiased;
+				text-rendering: optimizeLegibility;
+			}
+
+			.nav {
+				max-width: calc(var(--panel-w) * 2 + 24px);
+				margin: 0 auto 28px;
+			}
+
+			.nav h1 {
+				margin: 0 0 6px;
+				font-size: 20px;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				color: var(--color-charcoal);
+			}
+
+			.nav .sub {
+				margin: 0 0 14px;
+				font-size: 13px;
+				line-height: 1.5;
+				color: var(--color-mid-gray);
+			}
+
+			.nav .note {
+				padding: 10px 14px;
+				border-left: 3px solid var(--color-accent);
+				background: var(--color-accent-soft);
+				font-size: 12.5px;
+				line-height: 1.5;
+				color: var(--color-midnight);
+				border-radius: 0 6px 6px 0;
+			}
+
+			.variant-heading {
+				max-width: calc(var(--panel-w) * 2);
+				margin: 48px auto 18px;
+				padding-top: 26px;
+				border-top: 1px solid rgba(0, 0, 0, 0.14);
+				font-size: 18px;
+				font-weight: 700;
+				letter-spacing: -0.01em;
+				color: var(--color-charcoal);
+			}
+
+			.variant-heading:first-of-type {
+				margin-top: 18px;
+				padding-top: 0;
+				border-top: 0;
+			}
+
+			.variant-heading small {
+				display: block;
+				margin-top: 4px;
+				font-size: 12.5px;
+				font-weight: 500;
+				letter-spacing: 0;
+				color: var(--color-mid-gray);
+			}
+
+			.spread {
+				display: grid;
+				grid-template-columns: var(--panel-w) var(--panel-w);
+				gap: 0;
+				margin: 0 auto 40px;
+				max-width: calc(var(--panel-w) * 2);
+				position: relative;
+				box-shadow:
+					0 2px 8px rgba(0, 0, 0, 0.04),
+					0 20px 40px -12px rgba(0, 0, 0, 0.18);
+				border-radius: 4px;
+				overflow: hidden;
+			}
+
+			.spread::after {
+				content: '';
+				position: absolute;
+				top: 8px;
+				bottom: 8px;
+				left: 50%;
+				width: 0;
+				border-left: 1px dashed rgba(255, 255, 255, 0.35);
+				pointer-events: none;
+				z-index: 2;
+			}
+
+			.spread-label {
+				max-width: calc(var(--panel-w) * 2);
+				margin: 0 auto 10px;
+				font-size: 11px;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--color-mid-gray);
+				display: flex;
+				justify-content: space-between;
+				align-items: baseline;
+			}
+
+			.spread-label span:last-child {
+				font-weight: 500;
+				letter-spacing: 0.02em;
+				text-transform: none;
+				color: var(--color-placeholder);
+			}
+
+			.panel {
+				width: var(--panel-w);
+				height: var(--panel-h);
+				background: #fff;
+				position: relative;
+				padding: var(--panel-pad);
+				display: flex;
+				flex-direction: column;
+				overflow: hidden;
+			}
+
+			/* ============== PANEL 1 — COVER ============== */
+			.panel--cover {
+				padding: 28px 30px 26px;
+			}
+
+			.cover__header {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-start;
+				margin-bottom: 32px;
+			}
+
+			.logo-placeholder {
+				font-size: 15px;
+				font-weight: 800;
+				letter-spacing: 0.04em;
+				line-height: 1;
+				color: var(--color-charcoal);
+			}
+
+			.logo-placeholder .logo__mark {
+				display: inline-block;
+				width: 14px;
+				height: 14px;
+				background: var(--color-charcoal);
+				mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><path d='M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z'/></svg>")
+					center / contain no-repeat;
+				-webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'><path d='M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z'/></svg>")
+					center / contain no-repeat;
+				vertical-align: -2px;
+				margin-right: 7px;
+			}
+
+			.cover__tagline {
+				font-size: 9.5px;
+				line-height: 1.4;
+				color: var(--color-mid-gray);
+				text-align: right;
+				max-width: 180px;
+			}
+
+			.cover__main {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+				margin-top: 14px;
+				margin-bottom: 22px;
+			}
+
+			.cover__lead {
+				font-size: 19px;
+				font-weight: 600;
+				line-height: 1.2;
+				letter-spacing: -0.018em;
+				color: var(--color-charcoal);
+				margin: 0;
+			}
+
+			.cover__number {
+				font-size: 82px;
+				font-weight: 800;
+				line-height: 0.94;
+				letter-spacing: -0.035em;
+				color: var(--color-charcoal);
+				margin: 4px 0 2px;
+				font-variant-numeric: tabular-nums;
+				white-space: nowrap;
+			}
+
+			.cover__tail {
+				font-size: 15.5px;
+				font-weight: 500;
+				line-height: 1.36;
+				letter-spacing: -0.005em;
+				color: var(--color-charcoal);
+				margin: 0;
+			}
+
+			.cover__icp {
+				margin-top: 18px;
+				padding-top: 18px;
+				border-top: 1px solid rgba(0, 0, 0, 0.08);
+			}
+
+			.cover__icp-descr {
+				font-size: 12.5px;
+				line-height: 1.5;
+				color: var(--color-charcoal);
+				font-weight: 500;
+				margin: 0;
+				letter-spacing: -0.003em;
+			}
+
+			.cover__photo {
+				margin-top: auto;
+				width: 100%;
+				height: auto;
+				display: block;
+				border-radius: 2px;
+				background: #e8e5e0; /* нейтральный фон, совпадает с STYLE_FRAME service-covers */
+			}
+
+			/* ============== PANEL 2 — HOW AUDIT WORKS ============== */
+			.panel--step {
+				padding: 24px 22px 22px;
+			}
+
+			.eyebrow {
+				font-size: 9px;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--color-accent);
+				margin: 0 0 8px;
+			}
+
+			.step__title {
+				font-size: 26px;
+				font-weight: 800;
+				line-height: 1.06;
+				letter-spacing: -0.025em;
+				color: var(--color-charcoal);
+				margin: 0 0 22px;
+				max-width: 300px;
+			}
+
+			.step {
+				display: grid;
+				grid-template-columns: 36px 1fr;
+				gap: 14px;
+				margin-bottom: 16px;
+				align-items: baseline;
+			}
+
+			.step__num {
+				font-size: 21px;
+				font-weight: 500;
+				color: var(--color-accent);
+				letter-spacing: -0.02em;
+				font-variant-numeric: tabular-nums;
+				line-height: 1;
+				text-align: left;
+			}
+
+			.step__body > h3 {
+				font-size: 12.5px;
+				font-weight: 600;
+				line-height: 1.3;
+				color: var(--color-charcoal);
+				margin: 3px 0 4px;
+				letter-spacing: -0.005em;
+			}
+
+			.step__body > p {
+				font-size: 10.5px;
+				line-height: 1.45;
+				color: var(--color-mid-gray);
+				margin: 0;
+			}
+
+			.step-plashka {
+				margin-top: auto;
+				padding: 12px 14px;
+				background: var(--color-faint);
+				border-radius: 3px;
+				font-size: 10.5px;
+				line-height: 1.45;
+				color: var(--color-text-mid);
+			}
+
+			/* ============== PANEL 3 — CASES ============== */
+			.panel--cases {
+				padding: 24px 22px 18px;
+			}
+
+			.cases__title {
+				font-size: 22px;
+				font-weight: 800;
+				line-height: 1.12;
+				letter-spacing: -0.022em;
+				color: var(--color-charcoal);
+				margin: 0 0 18px;
+				max-width: 320px;
+			}
+
+			.case {
+				display: grid;
+				grid-template-columns: 88px 1fr;
+				gap: 12px;
+				margin-bottom: 12px;
+				padding-bottom: 12px;
+				border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+			}
+
+			.case:last-of-type {
+				border-bottom: 0;
+			}
+
+			.case__photo {
+				width: 88px;
+				height: 62px;
+				background-color: var(--color-placeholder);
+				background-size: cover;
+				background-position: center center;
+				border-radius: 2px;
+				filter: none; /* печатаем кейсы в полном цвете */
+			}
+
+			.case__photo--dks {
+				background-image: url('../../../src/assets/cases/dks.webp');
+			}
+
+			.case__photo--mareven {
+				background-image: url('../../../src/assets/cases/mareven-food.webp');
+			}
+
+			.case__photo--flex {
+				background-image: url('../../../src/assets/cases/flex.webp');
+			}
+
+			.case__photo--depo {
+				background-image: url('../../../src/assets/cases/depo-slavyanka.webp');
+			}
+
+			.case__photo--tekkom {
+				background-image: url('../../../src/assets/cases/tekkom-remont.webp');
+			}
+
+			.case__photo--struktura {
+				background-image: url('../../../src/assets/cases/struktura.webp');
+			}
+
+			.case__meta {
+				display: flex;
+				flex-direction: column;
+				gap: 2px;
+			}
+
+			.case__name {
+				font-size: 11.5px;
+				font-weight: 600;
+				line-height: 1.25;
+				color: var(--color-charcoal);
+				letter-spacing: -0.005em;
+				margin: 0;
+			}
+
+			.case__loc {
+				font-size: 9.5px;
+				color: var(--color-mid-gray);
+				margin: 0;
+			}
+
+			.case__result {
+				font-size: 10px;
+				line-height: 1.4;
+				color: var(--color-text-mid);
+				margin: 3px 0 5px;
+				font-weight: 500;
+			}
+
+			.case__metrics {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 6px;
+			}
+
+			.case__metric {
+				text-align: left;
+			}
+
+			.case__metric-value {
+				font-size: 14px;
+				font-weight: 700;
+				line-height: 1;
+				color: var(--color-charcoal);
+				font-variant-numeric: tabular-nums;
+				letter-spacing: -0.01em;
+			}
+
+			.case__metric-label {
+				font-size: 7.5px;
+				line-height: 1.3;
+				color: var(--color-mid-gray);
+				margin-top: 2px;
+			}
+
+			.proof {
+				margin-top: auto;
+				padding: 10px 12px 12px;
+				background: var(--color-faint);
+				border-radius: 3px;
+			}
+
+			.proof__badges {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 4px 6px;
+				margin-bottom: 6px;
+			}
+
+			.proof__badge {
+				font-size: 8.5px;
+				font-weight: 600;
+				color: var(--color-charcoal);
+				background: #fff;
+				padding: 4px 8px;
+				border-radius: 2px;
+				letter-spacing: 0.01em;
+				box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+			}
+
+			.proof__note {
+				font-size: 8px;
+				line-height: 1.4;
+				color: var(--color-mid-gray);
+				margin: 0;
+			}
+
+			/* ============== PANEL 4 — BACK (CTA + requisites) ============== */
+			.panel--back {
+				padding: 0;
+				background: #fff;
+				color: var(--color-charcoal);
+			}
+
+			.back__dark {
+				padding: 26px 22px 20px;
+				flex: 1 1 auto;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.back__eyebrow {
+				font-size: 9px;
+				font-weight: 700;
+				letter-spacing: 0.14em;
+				text-transform: uppercase;
+				color: var(--color-accent);
+				margin: 0 0 10px;
+			}
+
+			.back__title {
+				font-size: 22px;
+				font-weight: 800;
+				line-height: 1.14;
+				letter-spacing: -0.022em;
+				color: var(--color-charcoal);
+				margin: 0 0 22px;
+				max-width: 340px;
+				text-wrap: balance;
+			}
+
+			.cta-grid {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 18px;
+				margin-bottom: 6px;
+			}
+
+			.cta {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+				padding-top: 10px;
+				border-top: 2px solid var(--color-charcoal);
+			}
+
+			.cta__subtitle {
+				font-size: 12px;
+				font-weight: 700;
+				color: var(--color-charcoal);
+				margin: 0 0 2px;
+				letter-spacing: -0.005em;
+			}
+
+			.cta__bullets {
+				list-style: none;
+				padding: 0;
+				margin: 0 0 6px;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+
+			.cta__bullets li {
+				font-size: 9.5px;
+				line-height: 1.55;
+				color: var(--color-text-mid);
+				padding-left: 12px;
+				position: relative;
+			}
+
+			.cta__bullets li::before {
+				content: '';
+				position: absolute;
+				top: 0.5em;
+				left: 0;
+				width: 4px;
+				height: 4px;
+				border-radius: 50%;
+				background: var(--color-accent);
+			}
+
+			.cta__qr {
+				width: 62px;
+				height: 62px;
+				background:
+					repeating-linear-gradient(
+						0deg,
+						var(--color-charcoal),
+						var(--color-charcoal) 3px,
+						transparent 3px,
+						transparent 6px
+					),
+					repeating-linear-gradient(
+						90deg,
+						var(--color-charcoal),
+						var(--color-charcoal) 3px,
+						transparent 3px,
+						transparent 6px
+					),
+					#fff;
+				border: 1px solid var(--color-charcoal);
+				border-radius: 2px;
+				margin-top: 6px;
+			}
+
+			.cta__phone {
+				font-size: 17px;
+				font-weight: 700;
+				color: var(--color-charcoal);
+				font-variant-numeric: tabular-nums;
+				letter-spacing: -0.01em;
+				margin: 6px 0 0;
+			}
+
+			.cta__phone-sub {
+				font-size: 9px;
+				color: var(--color-mid-gray);
+				margin: 3px 0 0;
+				line-height: 1.35;
+			}
+
+			.back__card {
+				background: #fff;
+				color: var(--color-charcoal);
+				padding: 16px 22px 14px;
+				margin: 0;
+				border-top: 3px solid var(--color-accent);
+			}
+
+			.back__card-title {
+				font-size: 11.5px;
+				font-weight: 700;
+				color: var(--color-charcoal);
+				margin: 0 0 5px;
+				letter-spacing: -0.005em;
+			}
+
+			.back__card-row {
+				font-size: 9px;
+				line-height: 1.5;
+				color: var(--color-text-mid);
+				margin: 0 0 2px;
+				font-variant-numeric: tabular-nums;
+			}
+
+			.back__card-bottom {
+				display: flex;
+				justify-content: space-between;
+				align-items: flex-end;
+				margin-top: 10px;
+				padding-top: 10px;
+				border-top: 1px solid rgba(0, 0, 0, 0.06);
+			}
+
+			.back__card-bottom .qr-small {
+				width: 38px;
+				height: 38px;
+				background:
+					repeating-linear-gradient(
+						0deg,
+						#111,
+						#111 2px,
+						transparent 2px,
+						transparent 4px
+					),
+					repeating-linear-gradient(
+						90deg,
+						#111,
+						#111 2px,
+						transparent 2px,
+						transparent 4px
+					),
+					#fff;
+				border: 1px solid var(--color-charcoal);
+				border-radius: 1px;
+			}
+
+			.back__card-qr-hint {
+				font-size: 8px;
+				color: var(--color-mid-gray);
+				max-width: 130px;
+				text-align: right;
+				line-height: 1.4;
+				margin: 0;
+			}
+
+			.back__geo {
+				padding: 10px 22px 14px;
+				background: #fff;
+				font-size: 8px;
+				line-height: 1.5;
+				color: var(--color-mid-gray);
+				margin: 0;
+				border-top: 1px dashed rgba(0, 0, 0, 0.08);
+			}
+
+			/* ============== Blueprint overlay (opt-in) ============== */
+			.spread--bp {
+				box-shadow:
+					0 2px 8px rgba(0, 0, 0, 0.04),
+					0 20px 40px -12px rgba(31, 111, 235, 0.22);
+			}
+
+			.panel--bp {
+				background-color: #fff;
+				background-image:
+					linear-gradient(
+						to right,
+						rgba(31, 111, 235, 0.08) 1px,
+						transparent 1px
+					),
+					linear-gradient(
+						to bottom,
+						rgba(31, 111, 235, 0.08) 1px,
+						transparent 1px
+					);
+				background-size: 24px 24px; /* 8 мм при ×3 screen scale */
+				box-shadow: inset 0 0 0 4px var(--color-accent);
+			}
+
+			/* Акцентная полоса слева — только на обложке */
+			.panel--bp.panel--cover {
+				padding-left: 42px;
+			}
+
+			.panel--bp.panel--cover::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 0;
+				width: 12px; /* 4 мм */
+				background: var(--color-accent);
+				z-index: 1;
+			}
+
+			/* Белые плашки под текстом, чтобы сетка не спорила с копирайтом */
+			.panel--bp .step,
+			.panel--bp .case {
+				background: rgba(255, 255, 255, 0.92);
+				border-radius: 3px;
+				padding: 10px 12px 10px;
+				margin-bottom: 8px;
+				border-bottom: 0;
+			}
+
+			.panel--bp .step-plashka,
+			.panel--bp .proof {
+				background: #fff;
+				box-shadow: inset 0 0 0 1px rgba(31, 111, 235, 0.14);
+			}
+
+			.panel--bp .back__dark {
+				background: rgba(255, 255, 255, 0.92);
+				margin: 10px 10px 0;
+				border-radius: 3px;
+			}
+
+			.panel--bp .back__card {
+				background: rgba(255, 255, 255, 0.97);
+				margin: 0 10px;
+			}
+
+			.panel--bp .back__geo {
+				background: rgba(255, 255, 255, 0.92);
+				margin: 0 10px 10px;
+				border-radius: 3px;
+				padding-top: 8px;
+			}
+
+			/* ============== Topo overlay (Вариант 5) ============== */
+			.panel--topo {
+				background-color: #fff;
+				background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='56' viewBox='0 0 140 56'><path d='M0 14 Q35 0 70 14 T140 14' stroke='%23242424' stroke-opacity='0.09' fill='none' stroke-width='0.9'/><path d='M0 28 Q35 14 70 28 T140 28' stroke='%23242424' stroke-opacity='0.09' fill='none' stroke-width='0.9'/><path d='M0 42 Q35 28 70 42 T140 42' stroke='%23242424' stroke-opacity='0.09' fill='none' stroke-width='0.9'/></svg>");
+				background-size: 140px 56px;
+				box-shadow: inset 0 0 0 1px var(--color-charcoal);
+			}
+
+			.panel--topo .step,
+			.panel--topo .case {
+				background: rgba(255, 255, 255, 0.94);
+				border-radius: 2px;
+				padding: 10px 12px;
+				margin-bottom: 8px;
+				border-bottom: 0;
+			}
+
+			.panel--topo .step-plashka,
+			.panel--topo .proof {
+				background: #fff;
+				box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+			}
+
+			.panel--topo .back__dark {
+				background: rgba(255, 255, 255, 0.92);
+				margin: 10px 10px 0;
+				border-radius: 3px;
+			}
+
+			.panel--topo .back__card {
+				background: rgba(255, 255, 255, 0.96);
+				margin: 0 10px;
+			}
+
+			.panel--topo .back__geo {
+				background: rgba(255, 255, 255, 0.92);
+				margin: 0 10px 10px;
+				border-radius: 3px;
+				padding-top: 8px;
+			}
+
+			/* ============== Tonal split (Вариант 6) ============== */
+			.panel--tonal.panel--cover {
+				background: var(--color-faint);
+				border: 3px solid var(--color-accent);
+			}
+
+			.panel--tonal.panel--step {
+				background: #fff;
+			}
+
+			.panel--tonal.panel--cases {
+				background: var(--color-accent-soft);
+			}
+
+			.panel--tonal.panel--back {
+				background: var(--color-charcoal);
+				color: var(--color-on-dark-high);
+			}
+
+			.panel--tonal.panel--back .back__title {
+				color: var(--color-on-dark-bright);
+			}
+
+			.panel--tonal.panel--back .back__eyebrow {
+				color: var(--color-on-dark-mid);
+			}
+
+			.panel--tonal.panel--back .cta__subtitle,
+			.panel--tonal.panel--back .cta__phone {
+				color: var(--color-on-dark-bright);
+			}
+
+			.panel--tonal.panel--back .cta__bullets li {
+				color: var(--color-on-dark-mid);
+			}
+
+			.panel--tonal.panel--back .cta__phone-sub {
+				color: var(--color-on-dark-low);
+			}
+
+			.panel--tonal.panel--back .cta {
+				border-top-color: var(--color-on-dark-mid);
+			}
+
+			.panel--tonal.panel--back .cta__qr {
+				border-color: var(--color-on-dark-mid);
+				background-color: rgba(255, 255, 255, 0.9);
+			}
+
+			.panel--tonal.panel--back .back__card {
+				background: #fff;
+				color: var(--color-charcoal);
+				border-top-color: var(--color-accent);
+			}
+
+			.panel--tonal.panel--back .back__geo {
+				background: #fff;
+				color: var(--color-mid-gray);
+				border-top-color: rgba(0, 0, 0, 0.05);
+			}
+
+			/* ============== Hero photo backdrop (Вариант 7) ============== */
+			.panel--hero.panel--back {
+				background:
+					linear-gradient(
+						rgba(17, 17, 17, 0.7),
+						rgba(17, 17, 17, 0.76)
+					),
+					url('../../../src/assets/cases/mareven-food.webp') center / cover;
+				color: var(--color-on-dark-high);
+				padding: 0;
+			}
+
+			.panel--hero.panel--back .back__dark {
+				padding: 26px 22px 20px;
+				color: var(--color-on-dark-high);
+			}
+
+			.panel--hero.panel--back .back__title {
+				color: var(--color-on-dark-bright);
+			}
+
+			.panel--hero.panel--back .back__eyebrow {
+				color: var(--color-on-dark-high);
+			}
+
+			.panel--hero.panel--back .cta__subtitle,
+			.panel--hero.panel--back .cta__phone {
+				color: var(--color-on-dark-bright);
+			}
+
+			.panel--hero.panel--back .cta__bullets li {
+				color: var(--color-on-dark-mid);
+			}
+
+			.panel--hero.panel--back .cta__bullets li::before {
+				background: var(--color-accent);
+			}
+
+			.panel--hero.panel--back .cta__phone-sub {
+				color: var(--color-on-dark-low);
+			}
+
+			.panel--hero.panel--back .cta {
+				border-top-color: rgba(255, 255, 255, 0.4);
+			}
+
+			.panel--hero.panel--back .cta__qr {
+				background-color: rgba(255, 255, 255, 0.92);
+				border-color: var(--color-on-dark-high);
+			}
+
+			.panel--hero.panel--back .back__card {
+				background: #fff;
+				color: var(--color-charcoal);
+				margin: 0 14px;
+				border-radius: 4px;
+				box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+			}
+
+			.panel--hero.panel--back .back__geo {
+				background: #fff;
+				color: var(--color-mid-gray);
+				margin: 0 14px 14px;
+				border-radius: 4px;
+				padding: 10px 22px;
+				border-top: 0;
+			}
+
+			/* ============== View toggle (preview-only) ============== */
+			.view-toggle {
+				display: flex;
+				gap: 6px;
+				margin-top: 14px;
+				flex-wrap: wrap;
+			}
+
+			.view-toggle button {
+				font: inherit;
+				font-size: 12.5px;
+				font-weight: 600;
+				padding: 8px 16px;
+				border: 1px solid rgba(0, 0, 0, 0.12);
+				background: #fff;
+				color: var(--color-charcoal);
+				border-radius: 20px;
+				cursor: pointer;
+				letter-spacing: -0.005em;
+				transition:
+					background 0.12s ease,
+					color 0.12s ease,
+					border-color 0.12s ease;
+			}
+
+			.view-toggle button:hover {
+				border-color: var(--color-accent);
+				color: var(--color-accent);
+			}
+
+			.view-toggle button.is-active {
+				background: var(--color-accent);
+				border-color: var(--color-accent);
+				color: #fff;
+			}
+
+			body:not([data-view='all']) .variant-group {
+				display: none;
+			}
+
+			body[data-view='original'] .variant-group[data-flavor='original'],
+			body[data-view='blueprint'] .variant-group[data-flavor='blueprint'],
+			body[data-view='topo'] .variant-group[data-flavor='topo'],
+			body[data-view='tonal'] .variant-group[data-flavor='tonal'],
+			body[data-view='hero'] .variant-group[data-flavor='hero'] {
+				display: block;
+			}
+
+			/* ========== Print affordance ========== */
+			@media print {
+				body {
+					background: #fff;
+					padding: 0;
+				}
+
+				.nav {
+					display: none;
+				}
+
+				.spread {
+					page-break-after: always;
+					box-shadow: none;
+					border-radius: 0;
+				}
+
+				.spread::after {
+					border-left-color: rgba(0, 0, 0, 0.2);
+				}
+
+				.spread-label {
+					display: none;
+				}
+			}
+
+			@media (max-width: 960px) {
+				:root {
+					--panel-w: 340px;
+					--panel-h: 482px;
+				}
+
+				.cover__number {
+					font-size: 72px;
+				}
+
+				.cases__title,
+				.back__title,
+				.step__title {
+					font-size: 20px;
+				}
+			}
+		</style>
+	</head>
+
+	<body data-view="all">
+		<nav class="nav">
+			<h1>Буклет «Студия Кровли» · 2 варианта · превью v2</h1>
+			<p class="sub">
+				A5 bifold (148×210 мм каждая панель). Два тиража под разные ICP: генподрядчики и действующие производства/склады. Палитра и типографика из
+				<code>src/styles/global.css</code>.
+			</p>
+			<div class="note">
+				<strong>Это не production-макет.</strong> RGB-рендер в браузере, без CMYK-профиля, печатных вылетов и треппинга. Production-файл (PDF/X-4) делает дизайнер в Illustrator/InDesign на основе ТЗ и этого превью.
+				<br /><br />
+				<strong>Используемые ассеты (из репо):</strong> обложки вариантов —
+				<code>src/assets/industries/{general-contractors,factories}.webp</code>; карточки кейсов —
+				<code>src/assets/cases/{depo-slavyanka,mareven-food,flex,dks,tekkom-remont}.webp</code>; монограмма —
+				<code>public/favicon.svg</code>. Текстовая часть логотипа — временный
+				хак до получения вектора (T8). QR-коды — стилизованные плашки до
+				генерации с финальными UTM-параметрами (T1.§11.5).
+			</div>
+			<div class="view-toggle" role="tablist" aria-label="Переключатель версий">
+				<button type="button" data-view="all" class="is-active">Все варианты</button>
+				<button type="button" data-view="original">Оригинал (V1, V2)</button>
+				<button type="button" data-view="blueprint">Blueprint (V3, V4)</button>
+				<button type="button" data-view="topo">Topo (V5)</button>
+				<button type="button" data-view="tonal">Tonal split (V6)</button>
+				<button type="button" data-view="hero">Hero-фото (V7)</button>
+			</div>
+		</nav>
+
+		<section class="variant-group" data-flavor="original">
+		<h2 class="variant-heading">
+			Вариант 1. Генподрядчики и технические заказчики.
+			<small>Оптимизация проекта кровли до подписания договора.</small>
+		</h2>
+
+		<!-- Outside spread V1 -->
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread">
+			<!-- Panel 4 V1 back -->
+			<div class="panel panel--back">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Пришлите смету или пригласите сметчика</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<ul class="cta__bullets">
+								<li>Ответ за 2 рабочих дня</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Инженер на объекте.</p>
+							<ul class="cta__bullets">
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>Обмеры и фото, дефектоскоп Изотест</li>
+								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<!-- Panel 1 V1 cover -->
+			<div class="panel panel--cover">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Независимое второе мнение по смете.</p>
+					<p class="cover__number">−20&nbsp;%</p>
+					<p class="cover__tail">
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/general-contractors.webp"
+					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Генподрядчикам и техническим заказчикам. Оптимизация проекта кровли
+						до подписания договора.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Inside spread V1 -->
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит сметы · справа — кейсы</span>
+		</div>
+		<div class="spread">
+			<!-- Panel 2 V1 — аудит сметы -->
+			<div class="panel panel--step">
+				<p class="eyebrow">Как работает аудит сметы</p>
+				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Забираем смету и рабочку</h3>
+						<p>
+							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
+							передачи чертежей. Коммерческие условия и проектные решения
+							остаются внутри.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>ПТО проводит технический аудит</h3>
+						<p>
+							Проверяем узлы, материалы, допущения проектировщика. На заводе
+							«Маревен Фуд» (Серпухов, 24&nbsp;000&nbsp;м²) замена каменной ваты
+							на ТН-Кровля СмартПИР дала −20&nbsp;% к бюджету. Нормативная
+							теплозащита сохранилась.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Возвращаем оптимизированную смету</h3>
+						<p>
+							С постатейными комментариями: где заложен запас на перестраховку,
+							где альтернативный материал не снижает ресурс, что добавить ради
+							20-летней службы кровли.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Вы решаете</h3>
+						<p>
+							Никаких обязательств. Если экономии не нашли, так и скажем.
+							Оптимизация остаётся у вас для согласования с заказчиком.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<!-- Panel 3 V1 cases: Депо Славянка, Маревен Фуд, Флекс -->
+			<div class="panel panel--cases">
+				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<h2 class="cases__title">
+					Сроки, приёмка, экономия. На крупных объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">
+							Депо «Славянка»
+						</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--struktura"
+						role="img"
+						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Структура»</p>
+						<p class="case__loc">Производство металлоизделий · Тверь</p>
+						<p class="case__result">
+							ПТО нашло 10&nbsp;% экономии в смете на кровлю. Две зимы без
+							рекламаций.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">5&nbsp;600&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−10&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;смете</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">рекламаций&nbsp;за&nbsp;2&nbsp;года</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--mareven"
+						role="img"
+						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Маревен Фуд»</p>
+						<p class="case__loc">Пищевое производство · Серпухов</p>
+						<p class="case__result">
+							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
+							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">24&nbsp;000&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−20&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;бюджету</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">5 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<h2 class="variant-heading">
+			Вариант 2. Действующие производства и склады.
+			<small>Оперативный ремонт без остановки линий и логистики.</small>
+		</h2>
+
+		<!-- Outside spread V2 — как выглядит сложённый буклет с внешней стороны -->
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread">
+			<!-- Panel 4 V2 — back -->
+			<div class="panel panel--back">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Позвоните дежурному или пришлите смету</h2>
+
+					<div class="cta-grid">
+							<div class="cta">
+								<p class="cta__subtitle">Позвонить дежурному.</p>
+								<ul class="cta__bullets">
+									<li>Инженер на линии с 09:00 до 21:00 МСК</li>
+									<li>Выезд по ЦФО за 3 рабочих дня</li>
+									<li>На срочную протечку выезжаем в тот же день</li>
+								</ul>
+								<p class="cta__phone">+7 (996) 634-45-79</p>
+								<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+							</div>
+
+							<div class="cta">
+								<p class="cta__subtitle">Прислать смету.</p>
+								<ul class="cta__bullets">
+									<li>Email или WhatsApp, в любом виде</li>
+									<li>NDA подписываем до передачи чертежей</li>
+									<li>Если экономии не нашли, так и скажем</li>
+								</ul>
+								<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+							</div>
+						</div>
+					</div>
+
+					<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<!-- Panel 1 — cover -->
+			<div class="panel panel--cover">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Ремонт на действующем объекте.</p>
+					<p class="cover__number">0&nbsp;дней</p>
+					<p class="cover__tail">
+						простоя производства за 8 лет сервиса завода ДКС.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/factories.webp"
+					alt="Изометрическая иллюстрация: разрез промышленного цеха с плоской кровлей"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Производства и склады с непрерывной отгрузкой. Ремонт без остановки
+						линий и логистики.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Inside spread — что видит главинж, раскрыв буклет -->
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит · справа — кейсы</span>
+		</div>
+		<div class="spread">
+			<!-- Panel 2 V2 — оперативный выезд -->
+			<div class="panel panel--step">
+				<p class="eyebrow">Как мы приезжаем на протечку</p>
+				<h2 class="step__title">Выезд за 3 дня.<br />Ремонт захватками.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Звоните дежурному инженеру</h3>
+						<p>
+							Принимаем заявку с 09:00 до 21:00 МСК. Уточняем адрес, площадь,
+							характер протечки и требования к графику работ на объекте.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>Выезжаем на объект за 3 рабочих дня по ЦФО</h3>
+						<p>
+							Обмеры, фото узлов, дефектоскоп Изотест при скрытых протечках.
+							Работаем рядом с действующей линией без остановки производства.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Присылаем план ремонта с ценой</h3>
+						<p>
+							За 2 рабочих дня после выезда. С фотоотчётом по узлам и
+							постатейной сметой. NDA подписываем до передачи документов.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Ведём работы захватками</h3>
+						<p>
+							Режем объект на очереди по вашему производственному графику. Темп
+							700&nbsp;м² в смену. На заводе ДКС работали так 8 лет без простоя
+							линии.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<!-- Panel 3 V2 cases: ДКС, Тек-Ком ремонт, Депо Славянка -->
+			<div class="panel panel--cases">
+				<p class="eyebrow">Объекты · Ремонт без остановки</p>
+				<h2 class="cases__title">
+					Ремонт без простоя. На действующих объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--dks"
+						role="img"
+						aria-label="Завод ДКС, Тверь — кровля промышленного корпуса"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «ДКС»</p>
+						<p class="case__loc">Производство · Тверь</p>
+						<p class="case__result">
+							Работали захватками параллельно с общестроем. Производство не
+							останавливалось ни на один день.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 лет</div>
+								<div class="case__metric-label">непрерывного&nbsp;сервиса</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">700 м²</div>
+								<div class="case__metric-label">в&nbsp;смену</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4</div>
+								<div class="case__metric-label">протечки&nbsp;за&nbsp;8&nbsp;лет</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--tekkom"
+						role="img"
+						aria-label="Завод Тек-Ком, Тверь — капремонт кровли"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Тек-Ком»</p>
+						<p class="case__loc">Производство · Тверь</p>
+						<p class="case__result">
+							Перекрыли 3&nbsp;000&nbsp;м² за 4 недели в зимний период. Две зимы
+							без протечек.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">3 000 м²</div>
+								<div class="case__metric-label">площадь</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 нед.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">протечек&nbsp;за&nbsp;2&nbsp;зимы</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо Славянка, Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		</section>
+
+		<!-- ============================================================ -->
+		<!--  BLUEPRINT ALTERNATIVE · те же V1 и V2, с технической сеткой -->
+		<!-- ============================================================ -->
+
+		<section class="variant-group" data-flavor="blueprint">
+		<h2 class="variant-heading">
+			Вариант 3. Blueprint-подложка · генподрядчики.
+			<small>Та же V1, с технической сеткой и синей акцентной полосой слева на обложке.</small>
+		</h2>
+
+		<!-- Outside spread V1 · Blueprint -->
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread spread--bp">
+			<!-- Panel 4 V1 back -->
+			<div class="panel panel--back panel--bp">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Пришлите смету или пригласите сметчика</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<ul class="cta__bullets">
+								<li>Ответ за 2 рабочих дня</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Инженер на объекте.</p>
+							<ul class="cta__bullets">
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>Обмеры и фото, дефектоскоп Изотест</li>
+								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<!-- Panel 1 V1 cover -->
+			<div class="panel panel--cover panel--bp" data-variant="v1">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Независимое второе мнение по смете.</p>
+					<p class="cover__number">−20&nbsp;%</p>
+					<p class="cover__tail">
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/general-contractors.webp"
+					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Генподрядчикам и техническим заказчикам. Оптимизация проекта кровли
+						до подписания договора.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Inside spread V1 · Blueprint -->
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит сметы · справа — кейсы</span>
+		</div>
+		<div class="spread spread--bp">
+			<div class="panel panel--step panel--bp">
+				<p class="eyebrow">Как работает аудит сметы</p>
+				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Забираем смету и рабочку</h3>
+						<p>
+							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
+							передачи чертежей. Коммерческие условия и проектные решения
+							остаются внутри.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>ПТО проводит технический аудит</h3>
+						<p>
+							Проверяем узлы, материалы, допущения проектировщика. На заводе
+							«Маревен Фуд» (Серпухов, 24&nbsp;000&nbsp;м²) замена каменной ваты
+							на ТН-Кровля СмартПИР дала −20&nbsp;% к бюджету. Нормативная
+							теплозащита сохранилась.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Возвращаем оптимизированную смету</h3>
+						<p>
+							С постатейными комментариями: где заложен запас на перестраховку,
+							где альтернативный материал не снижает ресурс, что добавить ради
+							20-летней службы кровли.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Вы решаете</h3>
+						<p>
+							Никаких обязательств. Если экономии не нашли, так и скажем.
+							Оптимизация остаётся у вас для согласования с заказчиком.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<div class="panel panel--cases panel--bp">
+				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<h2 class="cases__title">
+					Сроки, приёмка, экономия. На крупных объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--struktura"
+						role="img"
+						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Структура»</p>
+						<p class="case__loc">Производство металлоизделий · Тверь</p>
+						<p class="case__result">
+							ПТО нашло 10&nbsp;% экономии в смете на кровлю. Две зимы без
+							рекламаций.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">5&nbsp;600&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−10&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;смете</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">рекламаций&nbsp;за&nbsp;2&nbsp;года</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--mareven"
+						role="img"
+						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Маревен Фуд»</p>
+						<p class="case__loc">Пищевое производство · Серпухов</p>
+						<p class="case__result">
+							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
+							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">24&nbsp;000&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−20&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;бюджету</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">5 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<h2 class="variant-heading">
+			Вариант 4. Blueprint-подложка · производства и склады.
+			<small>Та же V2, акцентная полоса на обложке — charcoal, рамка тёмная.</small>
+		</h2>
+
+		<!-- Outside spread V2 · Blueprint -->
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread spread--bp">
+			<div class="panel panel--back panel--bp">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Позвоните дежурному или пришлите смету</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Позвонить дежурному.</p>
+							<ul class="cta__bullets">
+								<li>Инженер на линии с 09:00 до 21:00 МСК</li>
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>На срочную протечку выезжаем в тот же день</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Прислать смету.</p>
+							<ul class="cta__bullets">
+								<li>Email или WhatsApp, в любом виде</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<div class="panel panel--cover panel--bp" data-variant="v2">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Ремонт на действующем объекте.</p>
+					<p class="cover__number">0&nbsp;дней</p>
+					<p class="cover__tail">
+						простоя производства за 8 лет сервиса завода ДКС.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/factories.webp"
+					alt="Изометрическая иллюстрация: разрез промышленного цеха с плоской кровлей"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Производства и склады с непрерывной отгрузкой. Ремонт без остановки
+						линий и логистики.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Inside spread V2 · Blueprint -->
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит · справа — кейсы</span>
+		</div>
+		<div class="spread spread--bp">
+			<div class="panel panel--step panel--bp">
+				<p class="eyebrow">Как мы приезжаем на протечку</p>
+				<h2 class="step__title">Выезд за 3 дня.<br />Ремонт захватками.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Звоните дежурному инженеру</h3>
+						<p>
+							Принимаем заявку с 09:00 до 21:00 МСК. Уточняем адрес, площадь,
+							характер протечки и требования к графику работ на объекте.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>Выезжаем на объект за 3 рабочих дня по ЦФО</h3>
+						<p>
+							Обмеры, фото узлов, дефектоскоп Изотест при скрытых протечках.
+							Работаем рядом с действующей линией без остановки производства.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Присылаем план ремонта с ценой</h3>
+						<p>
+							За 2 рабочих дня после выезда. С фотоотчётом по узлам и
+							постатейной сметой. NDA подписываем до передачи документов.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Ведём работы захватками</h3>
+						<p>
+							Режем объект на очереди по вашему производственному графику. Темп
+							700&nbsp;м² в смену. На заводе ДКС работали так 8 лет без простоя
+							линии.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<div class="panel panel--cases panel--bp">
+				<p class="eyebrow">Объекты · Ремонт без остановки</p>
+				<h2 class="cases__title">
+					Ремонт без простоя. На действующих объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--dks"
+						role="img"
+						aria-label="Завод ДКС, Тверь — кровля промышленного корпуса"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «ДКС»</p>
+						<p class="case__loc">Производство · Тверь</p>
+						<p class="case__result">
+							Работали захватками параллельно с общестроем. Производство не
+							останавливалось ни на один день.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 лет</div>
+								<div class="case__metric-label">непрерывного&nbsp;сервиса</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">700 м²</div>
+								<div class="case__metric-label">в&nbsp;смену</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4</div>
+								<div class="case__metric-label">протечки&nbsp;за&nbsp;8&nbsp;лет</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--tekkom"
+						role="img"
+						aria-label="Завод Тек-Ком, Тверь — капремонт кровли"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Тек-Ком»</p>
+						<p class="case__loc">Производство · Тверь</p>
+						<p class="case__result">
+							Перекрыли 3&nbsp;000&nbsp;м² за 4 недели в зимний период. Две зимы
+							без протечек.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">3 000 м²</div>
+								<div class="case__metric-label">площадь</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 нед.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">протечек&nbsp;за&nbsp;2&nbsp;зимы</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо Славянка, Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+		</section>
+
+		<!-- ============================================================ -->
+		<!--  TOPO (Вариант 5) · волнистые изолинии                         -->
+		<!-- ============================================================ -->
+
+		<section class="variant-group" data-flavor="topo">
+		<h2 class="variant-heading">
+			Вариант 5. Topo-линии · генподрядчики.
+			<small>Горизонтальные изолинии как на плане кровли, charcoal @ 9%, тонкая рамка.</small>
+		</h2>
+
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--back panel--topo">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Пришлите смету или пригласите сметчика</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<ul class="cta__bullets">
+								<li>Ответ за 2 рабочих дня</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Инженер на объекте.</p>
+							<ul class="cta__bullets">
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>Обмеры и фото, дефектоскоп Изотест</li>
+								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<div class="panel panel--cover panel--topo">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Независимое второе мнение по смете.</p>
+					<p class="cover__number">−20&nbsp;%</p>
+					<p class="cover__tail">
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/general-contractors.webp"
+					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Генподрядчикам и техническим заказчикам. Оптимизация проекта кровли
+						до подписания договора.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит сметы · справа — кейсы</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--step panel--topo">
+				<p class="eyebrow">Как работает аудит сметы</p>
+				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Забираем смету и рабочку</h3>
+						<p>
+							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
+							передачи чертежей. Коммерческие условия и проектные решения
+							остаются внутри.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>ПТО проводит технический аудит</h3>
+						<p>
+							Проверяем узлы, материалы, допущения проектировщика. На заводе
+							«Маревен Фуд» (Серпухов, 24&nbsp;000&nbsp;м²) замена каменной ваты
+							на ТН-Кровля СмартПИР дала −20&nbsp;% к бюджету. Нормативная
+							теплозащита сохранилась.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Возвращаем оптимизированную смету</h3>
+						<p>
+							С постатейными комментариями: где заложен запас на перестраховку,
+							где альтернативный материал не снижает ресурс, что добавить ради
+							20-летней службы кровли.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Вы решаете</h3>
+						<p>
+							Никаких обязательств. Если экономии не нашли, так и скажем.
+							Оптимизация остаётся у вас для согласования с заказчиком.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<div class="panel panel--cases panel--topo">
+				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<h2 class="cases__title">
+					Сроки, приёмка, экономия. На крупных объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--struktura"
+						role="img"
+						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Структура»</p>
+						<p class="case__loc">Производство металлоизделий · Тверь</p>
+						<p class="case__result">
+							ПТО нашло 10&nbsp;% экономии в смете на кровлю. Две зимы без
+							рекламаций.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">5&nbsp;600&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−10&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;смете</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">рекламаций&nbsp;за&nbsp;2&nbsp;года</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--mareven"
+						role="img"
+						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Маревен Фуд»</p>
+						<p class="case__loc">Пищевое производство · Серпухов</p>
+						<p class="case__result">
+							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
+							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">24&nbsp;000&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−20&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;бюджету</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">5 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+		</section>
+
+		<!-- ============================================================ -->
+		<!--  TONAL SPLIT (Вариант 6) · разные фоны по смыслу панели        -->
+		<!-- ============================================================ -->
+
+		<section class="variant-group" data-flavor="tonal">
+		<h2 class="variant-heading">
+			Вариант 6. Tonal split · генподрядчики.
+			<small>Обложка faint-серая, шаги белые, кейсы голубые, задник charcoal.</small>
+		</h2>
+
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--back panel--tonal">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Пришлите смету или пригласите сметчика</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<ul class="cta__bullets">
+								<li>Ответ за 2 рабочих дня</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Инженер на объекте.</p>
+							<ul class="cta__bullets">
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>Обмеры и фото, дефектоскоп Изотест</li>
+								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<div class="panel panel--cover panel--tonal">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Независимое второе мнение по смете.</p>
+					<p class="cover__number">−20&nbsp;%</p>
+					<p class="cover__tail">
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/general-contractors.webp"
+					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Генподрядчикам и техническим заказчикам. Оптимизация проекта кровли
+						до подписания договора.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит сметы · справа — кейсы</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--step panel--tonal">
+				<p class="eyebrow">Как работает аудит сметы</p>
+				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Забираем смету и рабочку</h3>
+						<p>
+							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
+							передачи чертежей. Коммерческие условия и проектные решения
+							остаются внутри.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>ПТО проводит технический аудит</h3>
+						<p>
+							Проверяем узлы, материалы, допущения проектировщика. На заводе
+							«Маревен Фуд» (Серпухов, 24&nbsp;000&nbsp;м²) замена каменной ваты
+							на ТН-Кровля СмартПИР дала −20&nbsp;% к бюджету. Нормативная
+							теплозащита сохранилась.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Возвращаем оптимизированную смету</h3>
+						<p>
+							С постатейными комментариями: где заложен запас на перестраховку,
+							где альтернативный материал не снижает ресурс, что добавить ради
+							20-летней службы кровли.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Вы решаете</h3>
+						<p>
+							Никаких обязательств. Если экономии не нашли, так и скажем.
+							Оптимизация остаётся у вас для согласования с заказчиком.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<div class="panel panel--cases panel--tonal">
+				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<h2 class="cases__title">
+					Сроки, приёмка, экономия. На крупных объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--struktura"
+						role="img"
+						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Структура»</p>
+						<p class="case__loc">Производство металлоизделий · Тверь</p>
+						<p class="case__result">
+							ПТО нашло 10&nbsp;% экономии в смете на кровлю. Две зимы без
+							рекламаций.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">5&nbsp;600&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−10&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;смете</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">рекламаций&nbsp;за&nbsp;2&nbsp;года</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--mareven"
+						role="img"
+						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Маревен Фуд»</p>
+						<p class="case__loc">Пищевое производство · Серпухов</p>
+						<p class="case__result">
+							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
+							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">24&nbsp;000&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−20&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;бюджету</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">5 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+		</section>
+
+		<!-- ============================================================ -->
+		<!--  HERO-PHOTO (Вариант 7) · задник — фото Маревен с overlay      -->
+		<!-- ============================================================ -->
+
+		<section class="variant-group" data-flavor="hero">
+		<h2 class="variant-heading">
+			Вариант 7. Hero-фото · генподрядчики.
+			<small>Задняя панель — затемнённое фото кейса Маревен, CTA-плашка и реквизиты поверх.</small>
+		</h2>
+
+		<div class="spread-label">
+			<span>Разворот снаружи (сложённый)</span>
+			<span>слева — задник · справа — обложка</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--back panel--hero">
+				<div class="back__dark">
+					<p class="back__eyebrow">Следующий шаг. 2 варианта.</p>
+					<h2 class="back__title">Пришлите смету или пригласите сметчика</h2>
+
+					<div class="cta-grid">
+						<div class="cta">
+							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<ul class="cta__bullets">
+								<li>Ответ за 2 рабочих дня</li>
+								<li>NDA подписываем до передачи чертежей</li>
+								<li>Если экономии не нашли, так и скажем</li>
+							</ul>
+							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+						</div>
+
+						<div class="cta">
+							<p class="cta__subtitle">Инженер на объекте.</p>
+							<ul class="cta__bullets">
+								<li>Выезд по ЦФО за 3 рабочих дня</li>
+								<li>Обмеры и фото, дефектоскоп Изотест</li>
+								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+							</ul>
+							<p class="cta__phone">+7 (996) 634-45-79</p>
+							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="back__card">
+					<p class="back__card-title">ООО «Студия Кровли»</p>
+					<p class="back__card-row">
+						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
+					</p>
+					<p class="back__card-row">
+						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+					</p>
+					<p class="back__card-row">
+						125438, Москва, ул. Михалковская, 63Б, стр. 1
+					</p>
+					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
+					<div class="back__card-bottom">
+						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<p class="back__card-qr-hint">
+							Карточка предприятия и проверка в ЕГРЮЛ
+						</p>
+					</div>
+				</div>
+
+				<p class="back__geo">
+					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
+					Тверь, Иваново, Кострома, Смоленск.
+				</p>
+			</div>
+
+			<div class="panel panel--cover">
+				<div class="cover__header">
+					<div class="logo-placeholder">
+						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					</div>
+					<p class="cover__tagline">
+						Инженерный сервис<br />плоских кровель · ЦФО
+					</p>
+				</div>
+
+				<div class="cover__main">
+					<p class="cover__lead">Независимое второе мнение по смете.</p>
+					<p class="cover__number">−20&nbsp;%</p>
+					<p class="cover__tail">
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+					</p>
+				</div>
+
+				<img
+					class="cover__photo"
+					src="assets/general-contractors.webp"
+					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
+				/>
+
+				<div class="cover__icp">
+					<p class="cover__icp-descr">
+						Генподрядчикам и техническим заказчикам. Оптимизация проекта кровли
+						до подписания договора.
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="spread-label">
+			<span>Разворот внутри (раскрытый)</span>
+			<span>слева — аудит сметы · справа — кейсы</span>
+		</div>
+		<div class="spread">
+			<div class="panel panel--step">
+				<p class="eyebrow">Как работает аудит сметы</p>
+				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+
+				<div class="step">
+					<span class="step__num">01</span>
+					<div class="step__body">
+						<h3>Забираем смету и рабочку</h3>
+						<p>
+							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
+							передачи чертежей. Коммерческие условия и проектные решения
+							остаются внутри.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">02</span>
+					<div class="step__body">
+						<h3>ПТО проводит технический аудит</h3>
+						<p>
+							Проверяем узлы, материалы, допущения проектировщика. На заводе
+							«Маревен Фуд» (Серпухов, 24&nbsp;000&nbsp;м²) замена каменной ваты
+							на ТН-Кровля СмартПИР дала −20&nbsp;% к бюджету. Нормативная
+							теплозащита сохранилась.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">03</span>
+					<div class="step__body">
+						<h3>Возвращаем оптимизированную смету</h3>
+						<p>
+							С постатейными комментариями: где заложен запас на перестраховку,
+							где альтернативный материал не снижает ресурс, что добавить ради
+							20-летней службы кровли.
+						</p>
+					</div>
+				</div>
+
+				<div class="step">
+					<span class="step__num">04</span>
+					<div class="step__body">
+						<h3>Вы решаете</h3>
+						<p>
+							Никаких обязательств. Если экономии не нашли, так и скажем.
+							Оптимизация остаётся у вас для согласования с заказчиком.
+						</p>
+					</div>
+				</div>
+
+				<p class="step-plashka">
+					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
+					от 500&nbsp;м². Без частных домов и гаражей.
+				</p>
+			</div>
+
+			<div class="panel panel--cases">
+				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<h2 class="cases__title">
+					Сроки, приёмка, экономия. На крупных объектах.
+				</h2>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--depo"
+						role="img"
+						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Депо «Славянка»</p>
+						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
+						<p class="case__result">
+							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
+							Приёмочная комиссия без замечаний.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">8 000 м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">4 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">замечаний&nbsp;комиссии</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--struktura"
+						role="img"
+						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Структура»</p>
+						<p class="case__loc">Производство металлоизделий · Тверь</p>
+						<p class="case__result">
+							ПТО нашло 10&nbsp;% экономии в смете на кровлю. Две зимы без
+							рекламаций.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">5&nbsp;600&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−10&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;смете</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">0</div>
+								<div class="case__metric-label">рекламаций&nbsp;за&nbsp;2&nbsp;года</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="case">
+					<div
+						class="case__photo case__photo--mareven"
+						role="img"
+						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+					></div>
+					<div class="case__meta">
+						<p class="case__name">Завод «Маревен Фуд»</p>
+						<p class="case__loc">Пищевое производство · Серпухов</p>
+						<p class="case__result">
+							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
+							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+						</p>
+						<div class="case__metrics">
+							<div class="case__metric">
+								<div class="case__metric-value">24&nbsp;000&nbsp;м²</div>
+								<div class="case__metric-label">площадь&nbsp;кровли</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">−20&nbsp;%</div>
+								<div class="case__metric-label">к&nbsp;бюджету</div>
+							</div>
+							<div class="case__metric">
+								<div class="case__metric-value">5 мес.</div>
+								<div class="case__metric-label">вместо&nbsp;6</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="proof">
+					<div class="proof__badges">
+						<span class="proof__badge">Leister Varimat</span>
+						<span class="proof__badge">Дефектоскоп Изотест</span>
+						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
+						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Собственное ПТО</span>
+					</div>
+					<p class="proof__note">
+						Оборудование, допуски и технологии, которые обеспечивают сдачу
+						технадзору с первого раза.
+					</p>
+				</div>
+			</div>
+		</div>
+		</section>
+
+		<script>
+			document.querySelectorAll('.view-toggle button').forEach((b) => {
+				b.addEventListener('click', () => {
+					document.body.dataset.view = b.dataset.view;
+					document
+						.querySelectorAll('.view-toggle button')
+						.forEach((x) => x.classList.toggle('is-active', x === b));
+					window.scrollTo({ top: 0, behavior: 'smooth' });
+				});
+			});
+		</script>
+	</body>
+</html>

@@ -981,6 +981,66 @@
 				display: block;
 			}
 
+			/* ============== Вариант 1 — финальные ассеты ==============
+			   Утверждён заказчиком 23.07.2026. Настоящий логотип с сайта,
+			   фото реализованного проекта на обложке, рабочие QR.
+			   Варианты 2–7 остаются в апрельском виде как архив выбора.
+			   Печатный макет: Studio/docs/leaflet/print/. */
+			.logo {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+			}
+
+			.logo__mark {
+				display: block;
+				width: 26px;
+				height: 28px;
+				object-fit: contain;
+			}
+
+			.logo__name {
+				font-size: 15px;
+				font-weight: 800;
+				letter-spacing: 0.04em;
+				line-height: 1;
+				color: var(--color-charcoal);
+				white-space: nowrap;
+			}
+
+			.cover__figure {
+				margin: auto 0 0;
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+
+			.cover__figure .cover__photo {
+				margin-top: 0;
+			}
+
+			.cover__caption {
+				font-size: 8.5px;
+				line-height: 1.35;
+				color: var(--color-mid-gray);
+				margin: 0;
+				letter-spacing: 0.01em;
+			}
+
+			.qr-img {
+				display: block;
+				width: 62px;
+				height: 62px;
+				margin-top: 6px;
+			}
+
+			.qr-img--sm {
+				width: 50px;
+				height: 50px;
+				margin-top: 0;
+				flex: 0 0 auto;
+			}
+
 			/* ========== Print affordance ========== */
 			@media print {
 				body {
@@ -1055,8 +1115,12 @@
 
 		<section class="variant-group" data-flavor="original">
 		<h2 class="variant-heading">
-			Вариант 1. Генподрядчики и технические заказчики.
-			<small>Оптимизация проекта кровли до подписания договора.</small>
+			Вариант 1. Генподрядчики и технические заказчики. Утверждён.
+			<small>
+				Оптимизация проекта кровли до подписания договора. Финальная версия от
+				23.07.2026: фото реализованного проекта на обложке, логотип с сайта,
+				тексты сверены с редакционным стандартом. Печатный макет собран.
+			</small>
 		</h2>
 
 		<!-- Outside spread V1 -->
@@ -1073,24 +1137,31 @@
 
 					<div class="cta-grid">
 						<div class="cta">
-							<p class="cta__subtitle">Email или WhatsApp.</p>
+							<p class="cta__subtitle">Почта или WhatsApp.</p>
 							<ul class="cta__bullets">
 								<li>Ответ за 2 рабочих дня</li>
-								<li>NDA подписываем до передачи чертежей</li>
+								<li>
+									Соглашение о конфиденциальности подписываем до передачи
+									чертежей
+								</li>
 								<li>Если экономии не нашли, так и скажем</li>
 							</ul>
-							<div class="cta__qr" aria-label="QR · WhatsApp дежурного"></div>
+							<img
+								class="qr-img"
+								src="assets/qr-whatsapp.svg"
+								alt="QR-код: WhatsApp Студии Кровли"
+							/>
 						</div>
 
 						<div class="cta">
 							<p class="cta__subtitle">Инженер на объекте.</p>
 							<ul class="cta__bullets">
-								<li>Выезд по ЦФО за 3 рабочих дня</li>
-								<li>Обмеры и фото, дефектоскоп Изотест</li>
-								<li>Оптимизированная смета за 3 рабочих дня после выезда</li>
+								<li>Выезд за 1-3 дня</li>
+								<li>Обмеры и фото, дефектоскоп «Изотест»</li>
+								<li>Смета за 2 рабочих дня после выезда</li>
 							</ul>
 							<p class="cta__phone">+7 (996) 634-45-79</p>
-							<p class="cta__phone-sub">Дежурный инженер · 09:00–21:00 МСК</p>
+							<p class="cta__phone-sub">Отвечает инженер по объектам</p>
 						</div>
 					</div>
 				</div>
@@ -1101,14 +1172,18 @@
 						ИНН 7727469782 · КПП 774301001 · ОГРН 1217700347820
 					</p>
 					<p class="back__card-row">
-						Ген. директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
+						Генеральный директор Перовский И. Д. · Р/с в АО «Альфа-Банк»
 					</p>
 					<p class="back__card-row">
 						125438, Москва, ул. Михалковская, 63Б, стр. 1
 					</p>
 					<p class="back__card-row">studio-krovli.ru · perovsky.ilya@mail.ru</p>
 					<div class="back__card-bottom">
-						<div class="qr-small" aria-label="QR · проверка в ЕГРЮЛ"></div>
+						<img
+							class="qr-img qr-img--sm"
+							src="assets/qr-site.svg"
+							alt="QR-код: карточка предприятия"
+						/>
 						<p class="back__card-qr-hint">
 							Карточка предприятия и проверка в ЕГРЮЛ
 						</p>
@@ -1116,35 +1191,40 @@
 				</div>
 
 				<p class="back__geo">
-					Работаем в ЦФО: Москва, МО, Тула, Калуга, Рязань, Владимир, Ярославль,
-					Тверь, Иваново, Кострома, Смоленск.
+					Работаем в радиусе 600 км от Твери: Тверская, Московская, Новгородская,
+					Смоленская, Ярославская области и Санкт-Петербург.
 				</p>
 			</div>
 
 			<!-- Panel 1 V1 cover -->
 			<div class="panel panel--cover">
 				<div class="cover__header">
-					<div class="logo-placeholder">
-						<span class="logo__mark"></span>СТУДИЯ&nbsp;КРОВЛИ
+					<div class="logo">
+						<img class="logo__mark" src="assets/logo-mark.png" alt="" />
+						<span class="logo__name">СТУДИЯ&nbsp;КРОВЛИ</span>
 					</div>
-					<p class="cover__tagline">
-						Инженерный сервис<br />плоских кровель · ЦФО
-					</p>
+					<p class="cover__tagline">Монтаж и ремонт<br />плоских кровель</p>
 				</div>
 
 				<div class="cover__main">
 					<p class="cover__lead">Независимое второе мнение по смете.</p>
 					<p class="cover__number">−20&nbsp;%</p>
 					<p class="cover__tail">
-						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли Маревен&nbsp;Фуд.
+						вернули генподрядчику бюджет на 24&nbsp;000&nbsp;м² кровли
+						Маревен&nbsp;Фуд.
 					</p>
 				</div>
 
-				<img
-					class="cover__photo"
-					src="assets/general-contractors.webp"
-					alt="Изометрическая иллюстрация: генеральный подрядчик на кровельном объекте"
-				/>
+				<figure class="cover__figure">
+					<img
+						class="cover__photo"
+						src="assets/dks-cover.webp"
+						alt="Аэросъёмка плоской кровли завода ДКС в Твери"
+					/>
+					<figcaption class="cover__caption">
+						Завод «ДКС», Тверь · 12&nbsp;000&nbsp;м² кровли · 8 лет на объекте
+					</figcaption>
+				</figure>
 
 				<div class="cover__icp">
 					<p class="cover__icp-descr">
@@ -1158,22 +1238,24 @@
 		<!-- Inside spread V1 -->
 		<div class="spread-label">
 			<span>Разворот внутри (раскрытый)</span>
-			<span>слева — аудит сметы · справа — кейсы</span>
+			<span>слева — аудит сметы · справа — проекты</span>
 		</div>
 		<div class="spread">
 			<!-- Panel 2 V1 — аудит сметы -->
 			<div class="panel panel--step">
 				<p class="eyebrow">Как работает аудит сметы</p>
-				<h2 class="step__title">4 шага. 2 рабочих дня.<br />Оптимизация до договора.</h2>
+				<h2 class="step__title">
+					4 шага. 2 рабочих дня.<br />Оптимизация до договора.
+				</h2>
 
 				<div class="step">
 					<span class="step__num">01</span>
 					<div class="step__body">
-						<h3>Забираем смету и рабочку</h3>
+						<h3>Забираем смету и рабочую документацию</h3>
 						<p>
-							Присылаете по email или WhatsApp в любом виде. NDA подписываем до
-							передачи чертежей. Коммерческие условия и проектные решения
-							остаются внутри.
+							Присылаете почтой или в WhatsApp в любом виде. Соглашение о
+							конфиденциальности подписываем до передачи чертежей. Коммерческие
+							условия и проектные решения остаются внутри.
 						</p>
 					</div>
 				</div>
@@ -1198,7 +1280,7 @@
 						<p>
 							С постатейными комментариями: где заложен запас на перестраховку,
 							где альтернативный материал не снижает ресурс, что добавить ради
-							20-летней службы кровли.
+							25 лет службы кровли без капитального ремонта.
 						</p>
 					</div>
 				</div>
@@ -1215,14 +1297,14 @@
 				</div>
 
 				<p class="step-plashka">
-					Работаем с ПВХ/ТПО мембранами, битумными системами, плоскими кровлями
-					от 500&nbsp;м². Без частных домов и гаражей.
+					Работаем с ПВХ и ТПО мембранами и наплавляемыми материалами. Плоские
+					кровли от 600&nbsp;м². Без жилых домов и государственных контрактов.
 				</p>
 			</div>
 
-			<!-- Panel 3 V1 cases: Депо Славянка, Маревен Фуд, Флекс -->
+			<!-- Panel 3 V1 — реализованные проекты -->
 			<div class="panel panel--cases">
-				<p class="eyebrow">Объекты · Оптимизация сметы</p>
+				<p class="eyebrow">Проекты · Оптимизация сметы</p>
 				<h2 class="cases__title">
 					Сроки, приёмка, экономия. На крупных объектах.
 				</h2>
@@ -1231,16 +1313,14 @@
 					<div
 						class="case__photo case__photo--depo"
 						role="img"
-						aria-label="Депо «Славянка», Санкт-Петербург — кровля транспортного депо"
+						aria-label="Депо «Славянка», Санкт-Петербург · кровля транспортного депо"
 					></div>
 					<div class="case__meta">
-						<p class="case__name">
-							Депо «Славянка»
-						</p>
+						<p class="case__name">Депо «Славянка»</p>
 						<p class="case__loc">Транспортное депо · Санкт-Петербург</p>
 						<p class="case__result">
-							Сдали 8&nbsp;000&nbsp;м² кровли на 2 месяца раньше срока.
-							Приёмочная комиссия без замечаний.
+							Сдали 8&nbsp;000&nbsp;м² кровли досрочно, за 4 месяца. Приёмочная
+							комиссия без замечаний.
 						</p>
 						<div class="case__metrics">
 							<div class="case__metric">
@@ -1263,7 +1343,7 @@
 					<div
 						class="case__photo case__photo--struktura"
 						role="img"
-						aria-label="Завод «Структура», Тверь — кровля производства металлоизделий"
+						aria-label="Завод «Структура», Тверь · кровля производства металлоизделий"
 					></div>
 					<div class="case__meta">
 						<p class="case__name">Завод «Структура»</p>
@@ -1293,14 +1373,14 @@
 					<div
 						class="case__photo case__photo--mareven"
 						role="img"
-						aria-label="Завод «Маревен Фуд», Серпухов — кровля пищевого производства"
+						aria-label="Завод «Маревен Фуд», Серпухов · кровля пищевого производства"
 					></div>
 					<div class="case__meta">
 						<p class="case__name">Завод «Маревен Фуд»</p>
 						<p class="case__loc">Пищевое производство · Серпухов</p>
 						<p class="case__result">
 							ПТО заменило двухслойную каменную вату на ТН-Кровля СмартПИР.
-							Нормативная теплозащита сохранилась. Сдали на месяц раньше плана.
+							Нормативная теплозащита сохранилась. Сдали досрочно, за 5 месяцев.
 						</p>
 						<div class="case__metrics">
 							<div class="case__metric">
@@ -1322,18 +1402,19 @@
 				<div class="proof">
 					<div class="proof__badges">
 						<span class="proof__badge">Leister Varimat</span>
-						<span class="proof__badge">Дефектоскоп Изотест</span>
-						<span class="proof__badge">Партнёр ТехноНИКОЛЬ</span>
-						<span class="proof__badge">СРО допуск</span>
+						<span class="proof__badge">Дефектоскоп «Изотест»</span>
+						<span class="proof__badge">Реестр подрядчиков ТехноНИКОЛЬ</span>
+						<span class="proof__badge">Гарантия до 5 лет</span>
 						<span class="proof__badge">Собственное ПТО</span>
 					</div>
 					<p class="proof__note">
-						Оборудование, допуски и технологии, которые обеспечивают сдачу
-						технадзору с первого раза.
+						Оборудование, аттестации и двойная проверка каждого шва на каждом
+						объекте.
 					</p>
 				</div>
 			</div>
 		</div>
+
 
 		<h2 class="variant-heading">
 			Вариант 2. Действующие производства и склады.
